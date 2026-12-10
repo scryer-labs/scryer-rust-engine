@@ -1,4 +1,7 @@
 # Shared agent settings. Models and personal tools inherit from user configuration.
+[features]
+multi_agent = false
+multi_agent_v2 = false
+
 [agents]
-enabled = true
 max_concurrent_threads_per_session = 3

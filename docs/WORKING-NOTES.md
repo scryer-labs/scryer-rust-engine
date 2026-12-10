@@ -35,22 +35,25 @@ unrelated work and do not rewrite history without explicit user instruction.
 
 ## Workflow triggers
 
+The main session handles authorized work and validation. The user handles
+independent review. The role sequence, reviewer scan and reviewer acceptance
+rerun apply only when the user re-enables the subagent workflow.
+
 Classify the candidate by its actual effect, not its filename or directory.
-The full analysis → coding → independent review workflow applies when changes
-affect repository build, test, execution or runtime behavior, including:
+Full repository acceptance applies when changes affect build, test, execution
+or runtime behavior, including:
 
 - implementation, tests or test data;
 - executable scripts, dependencies, build or CI configuration;
 - scan/provider plans, executable configuration or machine-consumed contracts;
 - executable or generation logic located inside documentation directories.
 
-Mixed behavior-changing and prose changes use the full workflow. Coding and the
-final independent reviewer run the existing complete acceptance entries for the
-final candidate. The two independent source/scan tracks below remain required
-for that path. Do not treat every configuration file as lightweight.
+Mixed behavior-changing and prose changes use full repository acceptance. When
+subagents are re-enabled, coding and the final independent reviewer run the
+complete acceptance entries, and the reviewer follows both evidence tracks.
 
-Ordinary prose, `AGENTS.md`, subagent role descriptions/prompts and working
-agreements, and other content without repository executable-behavior changes use
+Ordinary prose, `AGENTS.md`, agent workflow settings and role prompts, and
+other content without repository executable-behavior changes use
 the [lightweight path](#lightweight-path). Role TOML prompt wording alone is not a
 product implementation change. A `.md`, `.toml`, `.yaml` or `.json` suffix does
 not decide the path. Inspect ambiguous effects before classifying; if executable
@@ -59,7 +62,7 @@ classification and checks actually performed.
 
 ## Sequential subagent workflow
 
-For candidates that trigger the full workflow above, use the following stages.
+When the user re-enables subagents, use these stages for behavior changes.
 Lightweight changes do not require these subagents, scans or complete plans.
 
 The primary agent owns user discussion, requirement boundaries, coordination,
@@ -126,8 +129,8 @@ A workspace-local `.orrery/reviews/` directory is one possible location.
 
 ## Reviewer source and scan tracks
 
-This section applies only to full-workflow candidates. Lightweight changes do
-not require a reviewer or Scryer scan.
+This section applies when the independent reviewer role is active for a
+behavior-changing candidate.
 
 Use two independent evidence tracks bound to the same candidate. Neither an
 AI/source inventory nor scanner output is presumed correct. Self-scanning is
